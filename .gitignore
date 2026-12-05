@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+
+# Build output (produced by `npm run build`)
+dist/
+
+# Release archives. Re-added as clean artifacts when a release is re-issued:
+# the 1.0.0-1.0.2 archives embed a credential that has since been revoked.
+dist-release/
+
+# Runtime and scratch state
+.tmp/
+.steward/
+.quarantine/
+.supercache
+*.log
+
+# Local Windows test material: generated keys, downloaded media, disks, guest evidence.
+# win-test-harness/linux-qemu/ is the source; everything under these paths is per-machine.
+win-test-harness/keys/
+win-test-harness/base-storage/
+win-test-harness/shared/
+*.qcow2
+*.iso
+*.part
+
+# Secrets and local configuration
+.env
+.env.*
+*.pem
+*.key
+
+# OS and editor noise
+.DS_Store
+__pycache__/
+*.pyc
+
+# Added by ggshield
+.cache_ggshield

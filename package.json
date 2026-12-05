@@ -1,0 +1,20 @@
+{
+  "name": "flaude-harness",
+  "version": "1.0.2",
+  "private": true,
+  "description": "FLAUDE: a vendor-agnostic Claude Code harness with a per-session model router, control plane and model-manager mod.",
+  "license": "UNLICENSED",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test --test-force-exit \"dist/tests/*.test.js\"",
+    "flaude": "node dist/src/launcher/flaude.js"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.3"
+  }
+}

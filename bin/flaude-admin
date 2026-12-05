@@ -1,0 +1,10 @@
+#!/bin/sh
+# FLAUDE control plane shim.
+set -u
+HERE=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd -P) || exit 1
+NODE="${FLAUDE_NODE:-node}"
+if ! command -v "$NODE" >/dev/null 2>&1; then
+  echo "flaude-admin: Node.js 22 or newer is required, or set FLAUDE_NODE." >&2
+  exit 127
+fi
+exec "$NODE" "$HERE/../dist/src/cli/flaude-admin.js" "$@"
