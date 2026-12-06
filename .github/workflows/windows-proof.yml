@@ -1,0 +1,55 @@
+name: windows-proof
+
+on:
+  workflow_dispatch:
+
+jobs:
+  proof:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Build
+        shell: pwsh
+        run: |
+          npm ci
+          npm run build
+
+      - name: Install Claude Code
+        shell: pwsh
+        run: npm install -g @anthropic-ai/claude-code
+
+      - name: Install FLAUDE
+        shell: pwsh
+        run: |
+          .\install.ps1
+          $env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')
+          flaude-admin add --id demo --url http://127.0.0.1:9 --protocol ollama --model demo-model --none
+
+      - name: Open a console with the doctor output
+        shell: pwsh
+        run: |
+          $env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')
+          Start-Process powershell -ArgumentList '-NoExit','-Command','clear; Write-Host "=== Windows $((Get-ComputerInfo).WindowsProductName) $(Get-ComputerInfo).OsBuildNumber"; Write-Host; flaude-admin doctor'
+          Start-Sleep -Seconds 12
+
+      - name: Capture the desktop
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.Windows.Forms,System.Drawing
+          $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+          $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+          $g = [System.Drawing.Graphics]::FromImage($bmp)
+          $g.CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
+          $bmp.Save("$PWD\windows-proof.png", [System.Drawing.Imaging.ImageFormat]::Png)
+          $sum = 0
+          for ($x = 0; $x -lt $b.Width; $x += 40) { for ($y = 0; $y -lt $b.Height; $y += 40) { $c = $bmp.GetPixel($x,$y); $sum += $c.R + $c.G + $c.B } }
+          Write-Host "desktop $($b.Width)x$($b.Height) brightness-sum=$sum"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-proof
+          path: windows-proof.png
