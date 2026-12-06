@@ -21,7 +21,13 @@ never reads it), Ollama at `http://127.0.0.1:11434`, `llama-server` (llama.cpp) 
 
 ## Install
 
-macOS and Ubuntu, in the folder that holds `install.sh`:
+With npm, on any platform:
+
+```sh
+npm i -g flaude-harness
+```
+
+Or from a clone or a release folder, on macOS and Ubuntu, in the folder that holds `install.sh`:
 
 ```sh
 sh install.sh

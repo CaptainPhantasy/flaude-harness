@@ -1,0 +1,11 @@
+{
+  "evidence_contracts": true,
+  "git_guard": true,
+  "secrets_isolation": true,
+  "reality_gate": true,
+  "checkpoints": true,
+  "circuit_breaker": true,
+  "rate_limiter": true,
+  "repeat_detector": true,
+  "first_run_splash": true
+}

@@ -1,0 +1,16 @@
+# PEBKAC Harness Configuration
+version: "1.0"
+
+defaults:
+  evidence_required: true
+  deterministic_prompting: true
+  secrets_isolation: true
+  git_guard: true
+  checkpoint_interval: 10
+  turn_budget: 100
+  escalation_threshold: 5
+  verbosity: "full"
+  enabled: true
+
+agent_runtime: "omp"
+platforms: all

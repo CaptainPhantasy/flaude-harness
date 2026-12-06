@@ -73,7 +73,13 @@ can hand back at 2:47 AM.
 
 You need **Node.js 22 or newer** and **Claude Code** (`claude` on PATH). That's the list.
 
-macOS and Ubuntu, from the folder that holds this file:
+With npm, on any platform:
+
+```sh
+npm i -g flaude-harness
+```
+
+Or from a clone or a release folder, on macOS and Ubuntu:
 
 ```sh
 sh install.sh

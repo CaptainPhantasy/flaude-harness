@@ -1,0 +1,8 @@
+{
+  "theme": "standard",
+  "verbosity": "full",
+  "telemetry": true,
+  "notifications": true,
+  "healthChecks": true,
+  "capturedAt": "2026-12-06T09:43:58.783Z"
+}
