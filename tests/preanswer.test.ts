@@ -141,7 +141,7 @@ test("records: a question's rare terms find the lines that carry them; the recor
   fs.writeFileSync(path.join(project, ".claude", "secret.md"), "x");
   fs.writeFileSync(path.join(project, "Z-last.md"), "x");
   assert.deepEqual(
-    recordFiles(project).map((f) => path.relative(project, f)),
+    recordFiles(project).map((f) => path.relative(project, f).split(path.sep).join("/")),
     ["REQUIREMENTS.md", "PLAN.md", "CLAUDE.md", "README.md", "Z-last.md", "docs/a.md", "docs/guide/b.md"],
     "decision records first, then markdown in name order; never other files or the .claude folder",
   );

@@ -76,7 +76,7 @@ function pathsFor(home: string, env: Record<string, string> = {}): ReturnType<ty
 
 test("settings: with a steward install, the four hooks point at it and FLAUDE's own hooks are wired by contract", () => {
   const home = tempDir();
-  const paths = pathsFor(home);
+  const paths = { ...pathsFor(home), platform: "macos" as const };
   const hooksDir = path.join(home, "steward-install", "hooks");
   const plan = planSettings({ paths, nodePath: "/opt/node bin/node", stewardHooksDir: hooksDir, pythonPath: "/usr/bin/python3", stewardRootForEnv: null });
   const hooks = plan.settings.hooks as Record<string, Array<{ matcher?: string; hooks: Array<{ command: string; timeout: number }> }>>;
@@ -111,7 +111,7 @@ test("settings: with a steward install, the four hooks point at it and FLAUDE's 
 
 test("settings: without a steward install FLAUDE's own copy is wired and named in STEWARD_ROOT; on Windows the Python bodies run directly", () => {
   const home = tempDir();
-  const paths = pathsFor(home);
+  const paths = { ...pathsFor(home), platform: "macos" as const };
   const own = path.join(paths.stewardHome, "hooks");
   const plan = planSettings({ paths, nodePath: "/opt/node", stewardHooksDir: own, pythonPath: "/usr/bin/python3", stewardRootForEnv: paths.stewardHome });
   assert.equal(plan.stewardWired, "bundled");
@@ -135,7 +135,7 @@ test("settings: without a steward install FLAUDE's own copy is wired and named i
 
 test("settings: what is already in settings.json and is not FLAUDE's stays; a second plan is identical; strip takes out only FLAUDE's", () => {
   const home = tempDir();
-  const paths = pathsFor(home);
+  const paths = { ...pathsFor(home), platform: "macos" as const };
   const input = { paths, nodePath: "/opt/node", stewardHooksDir: path.join(home, "steward", "hooks"), pythonPath: "/usr/bin/python3", stewardRootForEnv: null };
   const existing = {
     theme: "light",
@@ -200,10 +200,10 @@ test("settings: .claude.json gets the onboarding flag merged in, and never a tru
 test("settings: commands quote paths for sh, bash and PowerShell; the rules file is recognisably the installer's", () => {
   const home = tempDir();
   const paths = pathsFor(home);
-  assert.equal(quote("/a b/c$d\\e"), '"/a b/c\\$d\\\\e"', "elsewhere a backslash is a real character and is escaped, not turned into a slash; a dollar is escaped too");
-  assert.equal(quote("/a b/c`x`"), '"/a b/c\\`x\\`"');
+  assert.equal(quote("/a b/c$d\\e", "macos"), '"/a b/c\\$d\\\\e"', "elsewhere a backslash is a real character and is escaped, not turned into a slash; a dollar is escaped too");
+  assert.equal(quote("/a b/c`x`", "macos"), '"/a b/c\\`x\\`"');
   assert.equal(quote("C:\\Users\\Ana\\x", "windows"), '"C:/Users/Ana/x"', "Windows takes forward slashes in every one of these commands");
-  const command = flaudeHookCommand("/opt/n o d e", "/h o m e/.config/flaude", "stop");
+  const command = flaudeHookCommand("/opt/n o d e", "/h o m e/.config/flaude", "stop", "macos");
   assert.equal(command, '"/opt/n o d e" "/h o m e/.config/flaude/dist/src/steward/hooks.js" stop');
   assert.equal(flaudeHookCommand("C:\\P\\n.exe", "C:\\h\\a", "stop", "windows"), '"C:/P/n.exe" "C:/h/a/dist/src/steward/hooks.js" stop');
   // The owner's notes come from OWNER.md beside the installed program.
