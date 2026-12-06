@@ -13,9 +13,9 @@ Released 2026-12-06. A patch on 1.0.3.
 - **`doctor` and `--help` no longer build.** Only `install` and `update` run `npm ci && npm run
   build`; the probe commands stop with "no compiled program" instead of writing `node_modules/`
   into a folder they promised not to change.
-- **The records carry no host or volume paths.** The inference address, the storage volume names
-  and the absolute project paths are gone from the tracked tree. The release archive is built from
-  `git archive` plus the compiled `dist/`, so git-ignored files cannot reach it.
+- **The release archive carries no internal records.** The project's SSOT, handoffs, plans, evidence
+  and the Windows test harness are not in it; the inference address, volume names and absolute paths
+  are gone from the tracked tree as well.
 - **The Windows job gates pull requests** and runs `npm test` there. Three tests that describe the
   POSIX shell-hook layout are scoped to POSIX hosts; on Windows the Python hook layout is what runs
   and what those tests would be asserting against.
@@ -27,7 +27,7 @@ npm i -g flaude-harness        # or: npx flaude-harness
 git clone https://github.com/CaptainPhantasy/flaude-harness.git && cd flaude-harness && sh install.sh
 ```
 
-The release archive below is the tracked tree with `dist/` already built; nothing git ignores is in it.
+The release archive below is the installable tree: source, tests, the compiled `dist/`, `docs/reference` and the README assets. It carries no project records and no Windows test harness, and it is built from `git archive` with the compiled `dist/` added, so nothing git ignores can reach it.
 
 ```
 shasum -a 256 -c flaude-1.0.4.tar.gz.sha256
