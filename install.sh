@@ -37,13 +37,6 @@ fail() {
   exit 1
 }
 
-if [ ! -f "$HERE/dist/src/install/cli.js" ] && [ -f "$HERE/package.json" ] && command -v npm >/dev/null 2>&1; then
-  printf 'No compiled program yet; building it from source with npm.\n'
-  ( cd "$HERE" && npm ci --silent && npm run build --silent ) || fail "building from source failed; the npm output above names the cause"
-fi
-
-[ -f "$HERE/dist/src/install/cli.js" ] || fail "this folder holds no compiled program (dist/src/install/cli.js). Build FLAUDE first, or run the installer from a release folder."
-
 NODE=""
 if [ -n "${FLAUDE_NODE:-}" ]; then
   command -v "$FLAUDE_NODE" >/dev/null 2>&1 || fail "FLAUDE_NODE names a program that was not found: $FLAUDE_NODE"
@@ -79,5 +72,20 @@ if ! "$NODE" -e 'process.exit(Number(process.versions.node.split(".")[0]) >= 22 
   Update it (brew upgrade node on macOS; https://github.com/nodesource/distributions on Ubuntu),
   or set FLAUDE_NODE to the path of a Node.js 22 or newer."
 fi
+
+# Only the commands that install something may build from source. `doctor` promises to change
+# nothing and `--help` is a question, so neither may run npm or write node_modules/.
+CMD="${1:-install}"
+case "$CMD" in
+  install|update) BUILD_OK=1 ;;
+  *) BUILD_OK=0 ;;
+esac
+
+if [ ! -f "$HERE/dist/src/install/cli.js" ] && [ "$BUILD_OK" = "1" ] && [ -f "$HERE/package.json" ] && command -v npm >/dev/null 2>&1; then
+  printf 'No compiled program yet; building it from source with npm.\n'
+  ( cd "$HERE" && npm ci --silent && npm run build --silent ) || fail "building from source failed; the npm output above names the cause"
+fi
+
+[ -f "$HERE/dist/src/install/cli.js" ] || fail "this folder holds no compiled program (dist/src/install/cli.js). Build FLAUDE first, or run the installer from a release folder."
 
 exec "$NODE" "$HERE/dist/src/install/cli.js" "$@"

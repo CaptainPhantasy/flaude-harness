@@ -229,7 +229,7 @@ test("firewall: secrets are redacted, ordinary content and image payloads are no
   assert.ok(result.value.includes("/Users/someone/Library/Application Support/tools/config.json"), "paths stay");
   const everyday = firewall.redactText(
     [
-      "/Volumes/Storage/FLAUDE/.scratch/dist-steward/tests/steward.test.js",
+      "<project root>/.scratch/dist-steward/tests/steward.test.js",
       "https://files.example.invalid:18465/some/long/path?x=abc123",
       "@anthropic-ai/claude-code/bin/claude.exe",
       "C:\\Users\\someone\\AppData\\Local\\flaude\\state\\registry.json",

@@ -3,6 +3,8 @@ name: windows
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 jobs:
@@ -19,6 +21,10 @@ jobs:
         run: |
           npm ci
           npm run build
+
+      - name: Test
+        shell: pwsh
+        run: npm test
 
       - name: Install Claude Code (FLAUDE launches it)
         shell: pwsh

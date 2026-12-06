@@ -6,6 +6,7 @@ in each. Install, launchers, state, steward and settings all reported `ok`. Evid
 E-157 and the `windows` workflow run 47605800449. R154 stays open for its model-switch leg.
 
 Target: a clean Windows 10 or Windows 11 machine or VM, x64 or ARM64, with no prior FLAUDE.
+Windows Server 2025 (GitHub Actions `windows-latest`) is also in scope after the 2026-12-06 run in E-157.
 
 ## Prepare
 

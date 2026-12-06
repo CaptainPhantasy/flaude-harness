@@ -21,22 +21,6 @@ $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 Write-Host ("FLAUDE installer: Windows, PowerShell " + $PSVersionTable.PSVersion.ToString())
 Write-Host ("Folder: " + $here)
 $entry = Join-Path $here "dist\src\install\cli.js"
-if (-not (Test-Path $entry) -and (Test-Path (Join-Path $here "package.json")) -and (Get-Command npm -ErrorAction SilentlyContinue)) {
-  Write-Host "No compiled program yet; building it from source with npm."
-  Push-Location $here
-  try {
-    & npm ci --silent
-    if ($LASTEXITCODE -ne 0) { throw "npm ci failed" }
-    & npm run build --silent
-    if ($LASTEXITCODE -ne 0) { throw "npm run build failed" }
-  } finally {
-    Pop-Location
-  }
-}
-if (-not (Test-Path $entry)) {
-  Write-Error "this folder holds no compiled program (dist\src\install\cli.js). Build FLAUDE first, or run the installer from a release folder."
-  exit 1
-}
 $node = $null
 if ($env:FLAUDE_NODE) {
   $node = $env:FLAUDE_NODE
@@ -51,6 +35,26 @@ if (-not $node) {
 $major = & $node -e "process.stdout.write(process.versions.node.split('.')[0])"
 if ([int]$major -lt 22) {
   Write-Error ("Node.js " + $major + " is installed. FLAUDE needs Node.js 22 or newer. Update it (winget upgrade OpenJS.NodeJS.LTS), or set FLAUDE_NODE to the path of node.exe.")
+  exit 1
+}
+# Only the commands that install something may build from source. doctor promises to change
+# nothing and --help is a question, so neither may run npm or write node_modules.
+$cmd = if ($InstallerArgs -and $InstallerArgs.Count -gt 0) { $InstallerArgs[0] } else { "install" }
+$buildOk = ($cmd -eq "install" -or $cmd -eq "update")
+if (-not (Test-Path $entry) -and $buildOk -and (Test-Path (Join-Path $here "package.json")) -and (Get-Command npm -ErrorAction SilentlyContinue)) {
+  Write-Host "No compiled program yet; building it from source with npm."
+  Push-Location $here
+  try {
+    & npm ci --silent
+    if ($LASTEXITCODE -ne 0) { throw "npm ci failed" }
+    & npm run build --silent
+    if ($LASTEXITCODE -ne 0) { throw "npm run build failed" }
+  } finally {
+    Pop-Location
+  }
+}
+if (-not (Test-Path $entry)) {
+  Write-Error "this folder holds no compiled program (dist\src\install\cli.js). Build FLAUDE first, or run the installer from a release folder."
   exit 1
 }
 & $node $entry @InstallerArgs

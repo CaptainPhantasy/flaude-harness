@@ -13,7 +13,8 @@ Released 2026-12-06. A patch on 1.0.2.
 - **The narration has a player.** GitHub strips `<audio>` from Markdown, so the README links to a
   Pages page with a real player.
 - **The public tree carries no internal records.** The key-rotation note, host addresses, home
-  paths and account names are gone from the working tree and from history.
+  paths and account names are gone from the working tree. Earlier commits still contain some of
+  them; purging history is a separate decision.
 
 ## Install
 

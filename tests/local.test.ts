@@ -187,9 +187,9 @@ test("gguf: the reader refuses a field whose length or count cannot be true", ()
 
 test("gguf: the real models on this machine, when their folders are reachable", { skip: process.platform === "win32" }, async () => {
   const { ggufInfoFromFile } = await import("../src/local/gguf");
-  const f16 = "/Volumes/SanDisk1Tb/HFModels/Models/floyd-slm-v3-floyd-plus-locoremind-f16.gguf";
-  const whole = "/Volumes/Storage/DIOXUS/google_gemma-3-12b-it-Q4_K_M.gguf";
-  const partial = "/Volumes/Storage/DIOXUS/gemma-3-12b-it-Q4_K_M.gguf";
+  const f16 = "<models volume>/floyd-slm-v3-floyd-plus-locoremind-f16.gguf";
+  const whole = "<models volume>/google_gemma-3-12b-it-Q4_K_M.gguf";
+  const partial = "<models volume>/gemma-3-12b-it-Q4_K_M.gguf";
   const vocabulary = "~/llama.cpp/models/ggml-vocab-gemma-4.gguf";
   for (const file of [f16, whole, partial, vocabulary]) {
     if (!fs.existsSync(file)) {

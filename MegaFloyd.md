@@ -188,10 +188,10 @@ The following bootstrap leads were recorded on 2026-10-24. They route a new chec
 
 | User term | Initial interpretation and route |
 |---|---|
-| inference / Inference Server | The named Linux host, remote from the Mac and local only when the execution identity establishes that the agent is already there. Previously verified Tailscale address: `100.x.y.z`. Verify current host/mesh identity and use the configured connection. Do not search the local disk for a folder named Inference Server. |
+| inference / Inference Server | The named Linux host, remote from the Mac and local only when the execution identity establishes that the agent is already there. Previously verified Tailscale address: `<inference address>`. Verify current host/mesh identity and use the configured connection. Do not search the local disk for a folder named Inference Server. |
 | MCP server room | The company service collection on inference; recorded root `/srv/organized/services/MCP_SERVER_ROOM`. Prefer the configured `mcp-gateway`. |
 | Environment ecosystem briefing | The `environment-ecosystem` backend, tool `get_environment_briefing`, through that gateway. |
-| Canonical MegaFloyd on SanDisk | The owner's named Mac mini project `/Volumes/SanDisk1Tb/MEGAFLOYD`; not a default for other accounts/projects. |
+| Canonical MegaFloyd on SanDisk | The owner's named Mac mini project `<MegaFloyd volume>`; not a default for other accounts/projects. |
 | Remote workspace path | A path in the executing tool's filesystem namespace. A Mac `/Volumes/...` path does not become a Linux path through SSH or the gateway. Verify an existing mount/mapping when needed; do not copy a repository merely to avoid diagnosing it. |
 
 **E2 — Discover the actual route.** On the first environment-dependent task, inspect the current tool catalog. Use exposed `mcp-gateway` tools directly. If absent, inspect the configured transport and named host mapping. Obtain and validate the selected backend tool's current schema before its first call. Reuse that schema while its bound gateway/schema identity remains unchanged; re-describe it after an invalidation or schema error. Validate each call's arguments against the selected schema. Do not invent a gateway instance, credential, enrollment rule, or plugin-assignment gate for ordinary company MCP tools. If a route is missing or fails, record the exact condition and use authorized host/configuration observations for the facts needed; independent work continues.
