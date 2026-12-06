@@ -1,7 +1,9 @@
 # Windows validation checklist (R153–R155)
 
-**Status: NOT_RUN.** This is the procedure; no Windows host has executed it yet. R153–R155 stay
-`NOT_RUN` until the evidence below exists. A macOS or Linux result is not a Windows result.
+**Status: RUN on Windows Server 2025, 2026-12-06.** GitHub Actions `windows-latest` ran the
+installer under Windows PowerShell 5.1, PowerShell 7 and `cmd.exe`, then `flaude-admin doctor`
+in each. Install, launchers, state, steward and settings all reported `ok`. Evidence:
+E-157 and the `windows` workflow run 47605800449. R154 stays open for its model-switch leg.
 
 Target: a clean Windows 10 or Windows 11 machine or VM, x64 or ARM64, with no prior FLAUDE.
 

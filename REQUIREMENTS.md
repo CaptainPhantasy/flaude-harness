@@ -108,7 +108,7 @@ cell names them and names what was not.
 | R156 | Install, configure, update, recover and rollback are documented for all three platforms with no macOS-only path | all platforms: doc review against each OS | PASS | E-156: README and four docs; every macOS or Linux path is in a row or sentence with its Windows path |
 
 ## Not delivered
-- R153, R154, R155: Windows itself. PowerShell 7 shims and `install.ps1` ran on Linux; Windows
-  PowerShell 5.1, `install.cmd`, the installer's Windows paths and a clean Windows machine were not run.
+- R153 and R155: delivered 2026-12-06 on Windows Server 2025 (E-157). R154 stays open for the
+  model-switch leg; its install and add-provider legs ran on Windows.
 - R158 (open in `PLAN.md`): a start-up inventory that rejects a behaviour rule with no check behind it.
 - GLM through FLAUDE (R159).
