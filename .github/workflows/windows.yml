@@ -1,0 +1,42 @@
+name: windows
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  install:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Build
+        shell: pwsh
+        run: |
+          npm ci
+          npm run build
+
+      - name: Install with install.ps1 (PowerShell 5.1)
+        shell: powershell
+        run: |
+          .\install.ps1
+          "install.ps1 exit: $LASTEXITCODE"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')
+          flaude-admin doctor
+
+      - name: Doctor through install.cmd (cmd.exe)
+        shell: cmd
+        run: |
+          install.cmd doctor
+          if errorlevel 1 exit /b 1
+
+      - name: Doctor through PowerShell 7
+        shell: pwsh
+        run: |
+          $env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')
+          flaude-admin doctor
