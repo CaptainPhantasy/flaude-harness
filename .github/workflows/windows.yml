@@ -26,7 +26,7 @@ jobs:
         shell: pwsh
         run: |
           $pkg = npm pack --json | ConvertFrom-Json
-          $files = @($pkg[0].files.name)
+          $files = @($pkg[0].files | ForEach-Object { $_.path })
           $bin = (Get-Content package.json -Raw | ConvertFrom-Json).bin
           foreach ($name in $bin.PSObject.Properties.Name) {
             $target = $bin.$name
