@@ -704,7 +704,7 @@ test("defaultDeps: the state directory is FLAUDE_STATE_DIR, else wherever the la
   const env = { PATH: process.env.PATH || "" };
   assert.equal(defaultDeps({ ...env, FLAUDE_STATE_DIR: "/tmp/flaude-state" }).stateDir, "/tmp/flaude-state");
   // With FLAUDE_DATA_DIR the data directory is the state directory, as in the launcher.
-  assert.equal(defaultDeps({ ...env, FLAUDE_DATA_DIR: "/tmp/flaude-data" }).stateDir, "/tmp/flaude-data");
+  assert.equal(defaultDeps({ ...env, FLAUDE_DATA_DIR: "/tmp/flaude-data" }).stateDir, path.join("/tmp/flaude-data"));
   assert.equal(defaultDeps({ ...env, FLAUDE_DATA_DIR: "/tmp/flaude-data", FLAUDE_STATE_DIR: "/tmp/flaude-state" }).stateDir, "/tmp/flaude-state");
 });
 
