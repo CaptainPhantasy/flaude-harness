@@ -33,7 +33,8 @@ jobs:
         shell: pwsh
         run: |
           $env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')
-          Start-Process powershell -ArgumentList '-NoExit','-Command','clear; Write-Host "=== Windows $((Get-ComputerInfo).WindowsProductName) $(Get-ComputerInfo).OsBuildNumber"; Write-Host; flaude-admin doctor'
+          $cmd = 'clear; $ci = Get-ComputerInfo; Write-Host ("=== " + $ci.WindowsProductName + "  build " + $ci.OsBuildNumber + "  " + $env:PROCESSOR_ARCHITECTURE); Write-Host; flaude-admin doctor'
+          Start-Process powershell -ArgumentList '-NoExit','-Command',$cmd -WindowStyle Maximized
           Start-Sleep -Seconds 12
 
       - name: Capture the desktop
