@@ -35,12 +35,12 @@ jobs:
           $env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')
           $script = Join-Path $env:TEMP 'proof.ps1'
           @'
-clear
-$ci = Get-ComputerInfo
-Write-Host "=== $($ci.WindowsProductName)  build $($ci.OsBuildNumber)  $env:PROCESSOR_ARCHITECTURE"
-Write-Host
-flaude-admin doctor
-'@ | Set-Content -Path $script -Encoding UTF8
+          clear
+          $ci = Get-ComputerInfo
+          Write-Host "=== $($ci.WindowsProductName)  build $($ci.OsBuildNumber)  $env:PROCESSOR_ARCHITECTURE"
+          Write-Host
+          flaude-admin doctor
+          '@ | Set-Content -Path $script -Encoding UTF8
           Start-Process powershell -ArgumentList '-NoExit','-ExecutionPolicy','Bypass','-File',$script -WindowStyle Maximized
           Start-Sleep -Seconds 12
 
