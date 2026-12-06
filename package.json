@@ -1,24 +1,30 @@
 {
   "name": "flaude-harness",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "description": "FLAUDE: a vendor-agnostic Claude Code harness with a per-session model router, control plane and model-manager mod.",
-  "license": "UNLICENSED",
+  "keywords": [
+    "anti-hedging",
+    "steward-mode"
+  ],
+  "homepage": "https://github.com/CaptainPhantasy/flaude-harness#readme",
+  "bugs": {
+    "url": "https://github.com/CaptainPhantasy/flaude-harness/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CaptainPhantasy/flaude-harness.git"
+  },
+  "license": "MIT",
+  "author": "Douglas Talley",
   "type": "commonjs",
-  "engines": {
-    "node": ">=22"
-  },
-  "scripts": {
-    "build": "tsc -p tsconfig.json",
-    "test": "node --test --test-force-exit \"dist/tests/*.test.js\"",
-    "flaude": "node dist/src/launcher/flaude.js"
-  },
-  "devDependencies": {
-    "@types/node": "^24.0.0",
-    "typescript": "^5.9.3"
-  },
+  "main": "index.js",
   "bin": {
     "flaude": "dist/src/launcher/flaude.js",
     "flaude-admin": "dist/src/cli/flaude-admin.js"
+  },
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
   },
   "files": [
     "dist",
@@ -30,8 +36,19 @@
     "docs/reference",
     "README.md"
   ],
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/CaptainPhantasy/flaude-harness.git"
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test --test-force-exit \"dist/tests/*.test.js\"",
+    "flaude": "node dist/src/launcher/flaude.js"
+  },
+  "dependencies": {
+    "undici-types": "^7.24.6"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }

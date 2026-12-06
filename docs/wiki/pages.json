@@ -61,6 +61,11 @@
       "title": "Releases",
       "pages": [
         {
+          "src": "docs/exports/RELEASE-1.0.6.md",
+          "slug": "RELEASE-1.0.6",
+          "title": "Release 1.0.6"
+        },
+        {
           "src": "docs/exports/RELEASE-1.0.5.md",
           "slug": "RELEASE-1.0.5",
           "title": "Release 1.0.5"
