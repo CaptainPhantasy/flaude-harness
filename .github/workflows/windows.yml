@@ -20,6 +20,12 @@ jobs:
           npm ci
           npm run build
 
+      - name: Install Claude Code (FLAUDE launches it)
+        shell: pwsh
+        run: |
+          npm install -g @anthropic-ai/claude-code
+          claude --version
+
       - name: Install with install.ps1 (PowerShell 5.1)
         shell: powershell
         run: |
