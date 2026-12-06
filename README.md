@@ -10,7 +10,7 @@ FLAUDE is a Claude Code harness that stays *you* while the model underneath chan
 No restart. DeepSeek, Z.AI's GLM, OpenAI, Ollama, or a GGUF file sitting on your own disk — the
 conversation, the goal you stated, and the work already done all survive the swap.
 
-Listen instead of reading: [the README, narrated in 3 min 10 s](https://theworkingcopy.floydslabs.com/flaude-harness/audio.html).
+Listen instead of reading: [the README, narrated in 3 min 38 s](https://theworkingcopy.floydslabs.com/flaude-harness/audio.html).
 
 <p align="center">
   <img src="docs/assets/screens/01-model-manager.png" alt="The model manager listing models with provider, protocol, window, grade and auth" width="900">
