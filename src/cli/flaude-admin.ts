@@ -11,6 +11,7 @@
  *   flaude-admin log [-n N]                  the redacted flight recorder
  *   flaude-admin test [<model>]              certify a model, or every model
  *   flaude-admin certify --stale             re-certify what is due; --every N sets the interval
+ *   flaude-admin --version                    the installed program's version
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -871,9 +872,23 @@ function usage(): number {
   return 0;
 }
 
+/** The version of the installed program, read from the package beside the compiled code. */
+export function flaudeVersion(baseDir: string = path.join(__dirname, "..", "..", "..")): string {
+  try {
+    const file = path.join(baseDir, "package.json");
+    return String(JSON.parse(fs.readFileSync(file, "utf8")).version || "unknown");
+  } catch {
+    return "unknown";
+  }
+}
+
 export async function main(argv: string[]): Promise<number> {
   const [command, ...rest] = argv;
   const flags = parse(rest);
+  if (command === "--version" || command === "-v" || command === "version") {
+    process.stdout.write(`flaude ${flaudeVersion()}  (node ${process.version}, ${process.platform} ${process.arch})\n`);
+    return 0;
+  }
   switch (command) {
     case "list":
     case "models":
