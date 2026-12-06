@@ -33,6 +33,7 @@ jobs:
           "install.ps1 exit: $LASTEXITCODE"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')
+          flaude-admin add --id ci-ollama --url http://127.0.0.1:11434 --protocol ollama --model ci-model --none
           flaude-admin doctor
 
       - name: Doctor through install.cmd (cmd.exe)
