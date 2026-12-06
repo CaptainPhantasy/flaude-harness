@@ -22,8 +22,10 @@
   },
   "files": [
     "dist",
+    "!dist/tests",
     "steward",
     "plugin",
+    "!plugin/tests",
     "bin",
     "docs/reference",
     "README.md"
