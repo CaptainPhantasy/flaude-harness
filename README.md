@@ -1,6 +1,6 @@
 # FLAUDE
 
-<img src="docs/assets/flaude-splash.png" alt="FLAUDE — Founders Edition: two black cats under a neon rainbow prism" width="320">
+<img src="https://raw.githubusercontent.com/CaptainPhantasy/flaude-harness/main/docs/assets/flaude-splash.png" alt="FLAUDE — Founders Edition: two black cats under a neon rainbow prism" width="320">
 
 **One harness, one identity, every vendor.** Built in a garage in Brown County, Indiana, because
 switching models shouldn't mean switching tools, re-reading your own project to a stranger, or
@@ -13,7 +13,7 @@ conversation, the goal you stated, and the work already done all survive the swa
 Listen instead of reading: [the README, narrated in 3 min 38 s](https://theworkingcopy.floydslabs.com/flaude-harness/audio.html).
 
 <p align="center">
-  <img src="docs/assets/screens/01-model-manager.png" alt="The model manager listing models with provider, protocol, window, grade and auth" width="900">
+  <img src="https://raw.githubusercontent.com/CaptainPhantasy/flaude-harness/main/docs/assets/screens/01-model-manager.png" alt="The model manager listing models with provider, protocol, window, grade and auth" width="900">
 </p>
 
 ## What it is, without the marketing department
@@ -45,7 +45,7 @@ The full behaviour is in [docs/reference/steward.md](docs/reference/steward.md).
 That is not a paragraph asking the model nicely. It is a stop-hook check, and it says no:
 
 <p align="center">
-  <img src="docs/assets/screens/03-steward.png" alt="The stop hook returning decision block for a menu and for a known next action" width="900">
+  <img src="https://raw.githubusercontent.com/CaptainPhantasy/flaude-harness/main/docs/assets/screens/03-steward.png" alt="The stop hook returning decision block for a menu and for a known next action" width="900">
 </p>
 
 A hedged offer is refused. A "would you like me to…" is refused. A turn that tries to end while the
@@ -91,7 +91,7 @@ flaude-admin doctor
 ```
 
 <p align="center">
-  <img src="docs/assets/screens/02-doctor.png" alt="flaude-admin doctor reporting every check ok and All checks passed" width="900">
+  <img src="https://raw.githubusercontent.com/CaptainPhantasy/flaude-harness/main/docs/assets/screens/02-doctor.png" alt="flaude-admin doctor reporting every check ok and All checks passed" width="900">
 </p>
 
 ## What you get

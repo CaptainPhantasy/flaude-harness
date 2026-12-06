@@ -22,6 +22,25 @@ jobs:
           npm ci
           npm run build
 
+      - name: Package check
+        shell: pwsh
+        run: |
+          $pkg = npm pack --json | ConvertFrom-Json
+          $files = @($pkg[0].files.name)
+          $bin = (Get-Content package.json -Raw | ConvertFrom-Json).bin
+          foreach ($name in $bin.PSObject.Properties.Name) {
+            $target = $bin.$name
+            if (-not ($files -contains $target)) {
+              Write-Error "bin '$name' points at '$target', which is not in the package"
+              exit 1
+            }
+          }
+          if ($files -match '(^|/)tests/') {
+            Write-Error "test files are in the package"
+            exit 1
+          }
+          Write-Host "package ok: $($files.Count) files, bin targets present, no tests"
+
       - name: Test
         shell: pwsh
         run: npm test

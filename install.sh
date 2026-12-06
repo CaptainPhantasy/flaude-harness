@@ -86,6 +86,20 @@ if [ ! -f "$HERE/dist/src/install/cli.js" ] && [ "$BUILD_OK" = "1" ] && [ -f "$H
   ( cd "$HERE" && npm ci --silent && npm run build --silent ) || fail "building from source failed; the npm output above names the cause"
 fi
 
-[ -f "$HERE/dist/src/install/cli.js" ] || fail "this folder holds no compiled program (dist/src/install/cli.js). Build FLAUDE first, or run the installer from a release folder."
+if [ ! -f "$HERE/dist/src/install/cli.js" ]; then
+  case "$CMD" in
+    --help|-h)
+      printf '%s\n' \
+        "FLAUDE installer" \
+        "  install            install (the default command)" \
+        "  update             replace the program, keeping the previous one" \
+        "  rollback           return to the previous program" \
+        "  uninstall          remove what the installer wrote (to quarantine)" \
+        "  doctor             probe the machine; change nothing" \
+        "  --dry-run  --no-providers  --source DIR"
+      exit 0 ;;
+  esac
+  fail "this folder holds no compiled program (dist/src/install/cli.js). Build FLAUDE first, or run the installer from a release folder."
+fi
 
 exec "$NODE" "$HERE/dist/src/install/cli.js" "$@"

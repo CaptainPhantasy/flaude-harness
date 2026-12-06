@@ -2,9 +2,9 @@
 
 **Role:** the enforced table. The steward Stop gate holds every row here until it is PASS or NA
 (`steward_lib.py:688-714`), so it holds the delivered work and its evidence. Rows not delivered are
-not here; they are listed under "Not delivered" at the end and stay `NOT_RUN` in `PLAN.md`.
+not here; they are listed under "Not delivered" at the end and stay `NOT_RUN` in the local plan record.
 **Format:** R<n> | requirement | how it is checked | status | evidence
-**Evidence ids** are rows in `EVIDENCE.md`.
+**Evidence ids** refer to the local evidence record, which is kept outside the public tree.
 **Platforms:** macOS was exercised on this machine; Ubuntu 24.04 in a container (build, tests,
 install, launch); PowerShell 7 on Linux (shims, installer script). Windows was not exercised on
 Windows. A row's PASS means its check passed on the platforms that could be exercised; the evidence
@@ -21,8 +21,8 @@ cell names them and names what was not.
 | R3 | Write no code before Floyd confirms scope | project root listing | PASS | `ls -A <project root>` at 2026-12-04 10:43 EST: records only; building began after his instruction of 2026-12-04 |
 | R4 | Onboard at session start, after compaction, and log one gateway tool | `RECEIPT` line; tool log | PASS | `RECEIPT … passed=yes` at 14:34:51Z and again at 01:27:16Z after compaction; memory `ENVIRONMENT_AND_TOOLS.md` |
 | R5 | Report the token this agent leaked into the transcript | reply in the FLAUDE tab | PASS | Phase 0 reply, 2026-12-04 |
-| R6 | Include the cross-platform hard requirement in the plan and the reply | `PLAN.md` checks carry a platform; reply | PASS | cross-platform reply, 2026-12-04; `PLAN.md` |
-| R7 | Add five overlooked mission-critical upgrades to the plan | `PLAN.md` groups C–G; reply | PASS | five-upgrades reply, 2026-12-04; `PLAN.md` R115–R142 |
+| R6 | Include the cross-platform hard requirement in the plan and the reply | the plan's checks carry a platform; reply | PASS | cross-platform reply, 2026-12-04; plan record, kept locally |
+| R7 | Add five overlooked mission-critical upgrades to the plan | the plan's groups C–G; reply | PASS | five-upgrades reply, 2026-12-04; plan R115–R142 |
 | R8 | The record tables parse under the steward gate | `steward.py check requirements` and `steward.py check ssot` return no findings | PASS | 2026-12-04 22:12 EST: both print their OK line, exit 0 |
 
 ## Harness and identity
@@ -89,7 +89,7 @@ cell names them and names what was not.
 | R143 | Library roots are configurable; GGUF headers are parsed (architecture, parameters, quantization, context); files under 100 MB are excluded; dedupe by content hash | all platforms: Floyd's three locations scanned; vocab files absent | PASS | E-143: `flaude-admin scan` in 1.2 s: the f16 GGUF, both MLX folders, the gemma, the Ollama model; 18 small files skipped |
 | R144 | Selecting a local model starts an owned loopback server (`llama-server`; `mlx_lm.server` on Apple Silicon) and stops it on switch-away | all platforms: memory returns after the switch | PASS | E-144: Floyd's f16 model served on `127.0.0.1:63881` as `local-merged-model-f16/merged-model-f16`, certified, then `flaude-admin stop local-gguf/merged-model-f16` → `Stopped 1 server(s); 0 still running.`; its registry entry gone. MLX serving: tests only |
 | R145 | Ollama local and cloud entries are labeled `local` or `cloud` | all platforms: picker | PASS | E-145: installed list shows `local` for Ollama and `cloud` for the broker models |
-| R159 | The GLM leg of `PLAN.md` R111: DeepSeek → GLM → OpenAI in one live session | one session with a GLM route | NA (trigger_false) | E-159: no GLM route exists for FLAUDE; the trigger is a broker consumer with `zai-glm` scope or a key file. Leases for `claude` and `claudx` to `zai-glm` were refused (HTTP 500); trigger_false |
+| R159 | The GLM leg of R111: DeepSeek → GLM → OpenAI in one live session | one session with a GLM route | NA (trigger_false) | E-159: no GLM route exists for FLAUDE; the trigger is a broker consumer with `zai-glm` scope or a key file. Leases for `claude` and `claudx` to `zai-glm` were refused (HTTP 500); trigger_false |
 
 ## Model manager mod
 | R | requirement | check | status | evidence |
@@ -110,5 +110,5 @@ cell names them and names what was not.
 ## Not delivered
 - R153 and R155: delivered 2026-12-06 on Windows Server 2025 (E-157). R154 stays open for the
   model-switch leg; its install and add-provider legs ran on Windows.
-- R158 (open in `PLAN.md`): a start-up inventory that rejects a behaviour rule with no check behind it.
+- R158 (open, kept locally): a start-up inventory that rejects a behaviour rule with no check behind it.
 - GLM through FLAUDE (R159).
