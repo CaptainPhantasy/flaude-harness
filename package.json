@@ -29,5 +29,9 @@
     "bin",
     "docs/reference",
     "README.md"
-  ]
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/CaptainPhantasy/flaude-harness.git"
+  }
 }

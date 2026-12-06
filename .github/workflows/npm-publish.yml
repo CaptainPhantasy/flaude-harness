@@ -1,6 +1,7 @@
 name: npm-publish
 
 # Publishes with npm trusted publishing (OIDC): no token, no secret, no 2FA prompt.
+# No registry-url here on purpose: an empty NODE_AUTH_TOKEN blocks OIDC.
 # One-time setup at npmjs.com: the package's Settings -> Trusted Publisher -> GitHub Actions,
 # with repository CaptainPhantasy/flaude-harness and workflow file npm-publish.yml.
 
@@ -22,7 +23,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-          registry-url: "https://registry.npmjs.org"
 
       - name: npm that knows trusted publishing
         run: |
