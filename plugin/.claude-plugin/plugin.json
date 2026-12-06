@@ -1,6 +1,6 @@
 {
   "name": "flaude-models",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "FLAUDE model manager: /models switches the vendor mid-session, /models add imports and certifies a provider, and answered questions are never asked twice.",
   "license": "UNLICENSED",
   "author": {

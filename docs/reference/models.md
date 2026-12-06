@@ -41,7 +41,22 @@ changed, and switching back to a larger vendor restores everything.
 
 ## Adding a provider
 
-In the session with `/models add`, or from the terminal:
+The shortest way is a known provider by name. It knows the address and the protocol, asks for the
+key if one is needed, and lists the models the endpoint offers:
+
+```sh
+flaude-admin add openai
+```
+
+`flaude-admin add` with nothing after it opens the same flow as a prompt: pick a provider, paste a
+key (it is not echoed), choose from the models the endpoint returns. `flaude-admin add --list`
+prints every known provider.
+
+Known: openai, anthropic, deepseek, groq, mistral, openrouter, together, xai, gemini, and the local
+servers ollama, lmstudio and llamacpp — local ones need no key.
+
+Everything below is the same operation with the answers spelled out, for scripts and sessions
+without a terminal. In the session with `/models add`, or from the terminal:
 
 ```sh
 flaude-admin add --id <provider> --url <address> --model <model> [--model <model>…] \\

@@ -1,6 +1,6 @@
 {
   "name": "flaude-harness",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "FLAUDE: a vendor-agnostic Claude Code harness with a per-session model router, control plane and model-manager mod.",
   "license": "UNLICENSED",
   "type": "commonjs",

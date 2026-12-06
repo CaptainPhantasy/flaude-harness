@@ -5,31 +5,76 @@
     {
       "title": "Getting started",
       "pages": [
-        { "src": "docs/wiki/Home.md", "slug": "Home", "title": "Home" },
-        { "src": "docs/reference/install.md", "slug": "install", "title": "Install, update, roll back" },
-        { "src": "docs/reference/windows-validation.md", "slug": "windows-validation", "title": "Windows validation" }
+        {
+          "src": "docs/wiki/Home.md",
+          "slug": "Home",
+          "title": "Home"
+        },
+        {
+          "src": "docs/reference/install.md",
+          "slug": "install",
+          "title": "Install, update, roll back"
+        },
+        {
+          "src": "docs/reference/windows-validation.md",
+          "slug": "windows-validation",
+          "title": "Windows validation"
+        }
       ]
     },
     {
       "title": "The harness",
       "pages": [
-        { "src": "docs/reference/models.md", "slug": "models", "title": "Models: switch, add, serve, grade" },
-        { "src": "docs/reference/steward.md", "slug": "steward", "title": "The steward and its hooks" },
-        { "src": "docs/reference/operations.md", "slug": "operations", "title": "Operations and security" }
+        {
+          "src": "docs/reference/models.md",
+          "slug": "models",
+          "title": "Models: switch, add, serve, grade"
+        },
+        {
+          "src": "docs/reference/steward.md",
+          "slug": "steward",
+          "title": "The steward and its hooks"
+        },
+        {
+          "src": "docs/reference/operations.md",
+          "slug": "operations",
+          "title": "Operations and security"
+        }
       ]
     },
     {
       "title": "Field guides",
       "pages": [
-        { "src": "docs/wiki/Model-Certification.md", "slug": "Model-Certification", "title": "Model certification" },
-        { "src": "docs/wiki/Doctor-Diagnostics.md", "slug": "Doctor-Diagnostics", "title": "Doctor diagnostics" }
+        {
+          "src": "docs/wiki/Model-Certification.md",
+          "slug": "Model-Certification",
+          "title": "Model certification"
+        },
+        {
+          "src": "docs/wiki/Doctor-Diagnostics.md",
+          "slug": "Doctor-Diagnostics",
+          "title": "Doctor diagnostics"
+        }
       ]
     },
     {
       "title": "Releases",
       "pages": [
-        { "src": "docs/exports/RELEASE-1.0.4.md", "slug": "RELEASE-1.0.4", "title": "Release 1.0.4" },
-        { "src": "docs/exports/RELEASE-1.0.3.md", "slug": "RELEASE-1.0.3", "title": "Release 1.0.3" }
+        {
+          "src": "docs/exports/RELEASE-1.0.5.md",
+          "slug": "RELEASE-1.0.5",
+          "title": "Release 1.0.5"
+        },
+        {
+          "src": "docs/exports/RELEASE-1.0.4.md",
+          "slug": "RELEASE-1.0.4",
+          "title": "Release 1.0.4"
+        },
+        {
+          "src": "docs/exports/RELEASE-1.0.3.md",
+          "slug": "RELEASE-1.0.3",
+          "title": "Release 1.0.3"
+        }
       ]
     }
   ]

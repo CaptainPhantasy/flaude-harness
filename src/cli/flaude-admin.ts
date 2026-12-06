@@ -29,6 +29,8 @@ import { Governor } from "../router/governor";
 import { listSessions, SessionFile } from "../router/server";
 import { findClaude, governorWindow, isStewardWrapped, stewardPromptFile } from "../launcher/flaude";
 import { ageLabel, certify, certificationAge, CERTIFY_LOCK_MS, DEFAULT_CERTIFY_DAYS, staleModels } from "./certify";
+import { findPreset, presetLines } from "./presets";
+import { ask, askHidden, interactive, parseSelection } from "./prompt";
 
 type Value = string | true | string[];
 
@@ -256,24 +258,84 @@ function pipedInput(): string | null {
   return fs.readFileSync(0, "utf8").replace(/\r?\n$/, "");
 }
 
-function cmdAdd(flags: Flags): number {
+async function cmdAdd(flags: Flags): Promise<number> {
   const paths = resolvePaths();
   const reg = loadRegistry(paths.registryFile);
-  const id = (one(flags, "id") || flags.positional[0] || "").trim();
-  const url = (one(flags, "url") || "").trim();
-  const models = many(flags, "model");
-  if (!id || !url || !models.length) {
-    fail("usage: flaude-admin add --id <provider> --url <base url> --model <name> [--model …] [--protocol anthropic|openai|ollama] [--name NAME] [--broker SERVER --consumer ID | --key | --none] [--context N] [--num-ctx N] [--alias NAME] [--json]");
+  if (flags.options.list === true) {
+    process.stdout.write("Known providers:\n" + presetLines().join("\n") + "\n\nAdd one with: flaude-admin add <name>\n");
+    return 0;
   }
-  const protocol = one(flags, "protocol");
+  const positionalWord = flags.positional[0] && !flags.positional[0].includes("://") ? flags.positional[0] : undefined;
+  const preset = findPreset(one(flags, "id") || positionalWord);
+  const wantsJson = flags.options.json === true;
+  const canAsk = interactive() && !wantsJson;
+
+  let id = (one(flags, "id") || positionalWord || "").trim();
+  let url = (one(flags, "url") || preset?.url || "").trim();
+  let protocol = (one(flags, "protocol") || preset?.protocol || "").trim();
+  let models = many(flags, "model");
+
+  if (!id && canAsk) {
+    process.stdout.write("Known providers:\n" + presetLines().join("\n") + "\n\n");
+    id = (await ask("Provider name, or the id you want to give a custom one")).trim();
+  }
+  if (!id) {
+    fail("usage: flaude-admin add <preset> | add --id <provider> --url <base url> --model <name> [--model …] [--protocol anthropic|openai|ollama] [--name NAME] [--broker SERVER --consumer ID | --key | --none] [--context N] [--num-ctx N] [--alias NAME] [--json]\n       flaude-admin add --list   known providers");
+  }
+  const chosen = preset || findPreset(id);
+  if (!url && canAsk) url = (await ask(`Base URL for ${chosen?.name || id}`, chosen?.url)).trim();
+  if (!url) fail("a provider needs a base URL: pass --url, or add a known provider by name");
+
   const hasBroker = flags.options.broker !== undefined;
-  const auth: "none" | "key" | "broker" = hasBroker ? "broker" : flags.options.none === true ? "none" : guessProtocol(url, protocol) === "ollama" ? "none" : "key";
+  const localServer = chosen?.local === true || /127\.0\.0\.1|localhost|\[::1\]/.test(url);
+  let auth: "none" | "key" | "broker" = hasBroker ? "broker" : flags.options.none === true || localServer ? "none" : "key";
+  if (!hasBroker && flags.options.none !== true && !localServer && flags.options.key !== true) {
+    auth = "key";
+  }
+
+  // A key is asked for only when one is needed, and never echoed.
+  let interactiveKey: string | null = null;
+  if (auth === "key" && canAsk && !fs.existsSync(Credentials.keyFile(paths.secretsDir, id))) {
+    const envName = chosen?.keyEnv;
+    const fromEnv = envName ? (process.env[envName] || "").trim() : "";
+    if (fromEnv) {
+      interactiveKey = fromEnv;
+      process.stdout.write(`Using the key in ${envName}.\n`);
+    } else {
+      process.stdout.write(`Paste the API key for ${chosen?.name || id} (it is not echoed, and it is stored owner-only).\n`);
+      interactiveKey = await askHidden("API key");
+      if (!interactiveKey) fail("no key given; nothing was registered");
+    }
+  }
+
+  // Models: discovered from the endpoint when none were named.
+  if (!models.length) {
+    const res = await discover(url, protocol || undefined, interactiveKey || undefined);
+    if (res.ok && res.models.length) {
+      if (canAsk) {
+        process.stdout.write("Models found:\n" + res.models.map((m, i) => `  ${String(i + 1).padStart(2)}. ${m}`).join("\n") + "\n");
+        const answer = await ask("Add which? (all, or numbers like 1,3)", "all");
+        const picked = parseSelection(answer, res.models.length);
+        if (!picked) fail("that selection did not match the list; nothing was registered");
+        models = picked.map((i) => res.models[i]);
+      } else {
+        models = res.models;
+      }
+    } else if (canAsk) {
+      process.stdout.write(`Could not list models from ${url}; enter the model names, comma separated.\n`);
+      models = (await ask("Models")).split(",").map((m) => m.trim()).filter(Boolean);
+    }
+  }
+  if (!models.length) {
+    fail(`no models to register: the endpoint at ${url} did not list any, and none were named with --model`);
+  }
+
   try {
     const context = Number(one(flags, "context"));
     const numCtx = Number(one(flags, "num-ctx"));
     const result = registerProvider(reg, {
       id,
-      name: one(flags, "name"),
+      name: one(flags, "name") || chosen?.name,
       url,
       protocol: (protocol || "") as Protocol | "",
       models,
@@ -284,13 +346,14 @@ function cmdAdd(flags: Flags): number {
       numCtx: Number.isFinite(numCtx) ? numCtx : null,
       alias: one(flags, "alias") ?? null,
     });
-    // A piped-in key is stored once, owner-only, and never echoed.
-    const piped = auth === "key" && !fs.existsSync(Credentials.keyFile(paths.secretsDir, id)) ? pipedInput() : null;
-    if (piped) storeKey({ secretsDir: paths.secretsDir, fingerprintFile: paths.fingerprintFile }, id, piped, new SecretFirewall(readJson(paths.fingerprintFile, null)));
+    // A piped key is stored once, owner-only, and never echoed.
+    const piped = !interactiveKey && auth === "key" && !fs.existsSync(Credentials.keyFile(paths.secretsDir, id)) ? pipedInput() : null;
+    const keyValue = interactiveKey || piped;
+    if (keyValue) storeKey({ secretsDir: paths.secretsDir, fingerprintFile: paths.fingerprintFile }, id, keyValue, new SecretFirewall(readJson(paths.fingerprintFile, null)));
     saveRegistry(paths.registryFile, reg);
     const out = { ok: true, provider: { id: result.provider.id, name: result.provider.name, protocol: result.provider.protocol, auth: result.provider.auth.type }, models: result.models.map((m) => m.id), created: result.created };
-    if (flags.options.json === true) process.stdout.write(JSON.stringify(out) + "\n");
-    else process.stdout.write(`Registered ${result.provider.name}: ${result.models.length} model(s), protocol ${result.provider.protocol}, auth ${result.provider.auth.type === "broker" ? `broker lease (${result.provider.auth.consumerId} → ${result.provider.auth.brokerServer})` : result.provider.auth.type}.\n`);
+    if (wantsJson) process.stdout.write(JSON.stringify(out) + "\n");
+    else process.stdout.write(`Registered ${result.provider.name}: ${result.models.length} model(s), protocol ${result.provider.protocol}, auth ${result.provider.auth.type === "broker" ? `broker lease (${result.provider.auth.consumerId} → ${result.provider.auth.brokerServer})` : result.provider.auth.type}.\nNext: flaude-admin test ${result.models[0].id}   (grade it before you rely on it)\n`);
   } catch (err) {
     fail(err instanceof Error ? err.message : "could not register the provider");
   }
@@ -822,7 +885,7 @@ export async function main(argv: string[]): Promise<number> {
     case "sessions":
       return cmdSessions();
     case "add":
-      return cmdAdd(flags);
+      return await cmdAdd(flags);
     case "key":
       return cmdKey(flags);
     case "log":
