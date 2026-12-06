@@ -144,8 +144,8 @@ Supporting rows: R149 (no prompts), R152 (ACL), R156 (documentation matches the 
 
 ## Known constraints
 
-- There is no Windows host on the tailnet today. Use a Windows VM or a borrowed machine.
-- The macOS OrbStack harness in `win-test-harness/` cannot substitute: this Mac does not expose
-  `/dev/kvm` to containers, so the ARM64 Windows guest cannot start. See
-  `win-test-harness/README.md`, “KVM blocker on this host”.
+- The automated matrix runs on GitHub Actions (`windows-latest`), which is a real Windows host.
+  For a manual run, use any Windows 10/11 machine, VM or borrowed box.
+- A guest that cannot expose a desktop still cannot run this checklist; the automated job drives
+  the installer through PowerShell 5.1, PowerShell 7 and `cmd.exe` without one.
 - Do not install over an existing FLAUDE; use a clean snapshot for each matrix cell.
