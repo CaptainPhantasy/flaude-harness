@@ -1,6 +1,6 @@
 {
   "name": "flaude-harness",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "description": "FLAUDE: a vendor-agnostic Claude Code harness with a per-session model router, control plane and model-manager mod.",
   "keywords": [
     "anti-hedging",
