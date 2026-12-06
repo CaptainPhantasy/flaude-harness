@@ -37,6 +37,11 @@ fail() {
   exit 1
 }
 
+if [ ! -f "$HERE/dist/src/install/cli.js" ] && [ -f "$HERE/package.json" ] && command -v npm >/dev/null 2>&1; then
+  printf 'No compiled program yet; building it from source with npm.\n'
+  ( cd "$HERE" && npm ci --silent && npm run build --silent ) || fail "building from source failed; the npm output above names the cause"
+fi
+
 [ -f "$HERE/dist/src/install/cli.js" ] || fail "this folder holds no compiled program (dist/src/install/cli.js). Build FLAUDE first, or run the installer from a release folder."
 
 NODE=""

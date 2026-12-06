@@ -21,6 +21,18 @@ $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 Write-Host ("FLAUDE installer: Windows, PowerShell " + $PSVersionTable.PSVersion.ToString())
 Write-Host ("Folder: " + $here)
 $entry = Join-Path $here "dist\src\install\cli.js"
+if (-not (Test-Path $entry) -and (Test-Path (Join-Path $here "package.json")) -and (Get-Command npm -ErrorAction SilentlyContinue)) {
+  Write-Host "No compiled program yet; building it from source with npm."
+  Push-Location $here
+  try {
+    & npm ci --silent
+    if ($LASTEXITCODE -ne 0) { throw "npm ci failed" }
+    & npm run build --silent
+    if ($LASTEXITCODE -ne 0) { throw "npm run build failed" }
+  } finally {
+    Pop-Location
+  }
+}
 if (-not (Test-Path $entry)) {
   Write-Error "this folder holds no compiled program (dist\src\install\cli.js). Build FLAUDE first, or run the installer from a release folder."
   exit 1
