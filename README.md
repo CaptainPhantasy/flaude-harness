@@ -16,6 +16,22 @@ Listen instead of reading: [the README, narrated in 3 min 38 s](https://theworki
   <img src="https://raw.githubusercontent.com/CaptainPhantasy/flaude-harness/main/docs/assets/screens/01-model-manager.png" alt="The model manager listing models with provider, protocol, window, grade and auth" width="900">
 </p>
 
+## Verified, not claimed
+
+Three real sessions, captured as they ran: macOS on Apple silicon, Debian in a container, and
+Windows Server 2025 on GitHub's runner. Each image is that machine's own `flaude-admin doctor`
+output.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/CaptainPhantasy/flaude-harness/main/docs/assets/proof/macos.png" alt="flaude-admin doctor on macOS 27.3 arm64: all checks passed" width="900">
+</p>
+<p align="center">
+  <img src="https://raw.githubusercontent.com/CaptainPhantasy/flaude-harness/main/docs/assets/proof/linux.png" alt="flaude-admin doctor on Debian GNU/Linux 12 aarch64: all checks passed" width="900">
+</p>
+<p align="center">
+  <img src="https://raw.githubusercontent.com/CaptainPhantasy/flaude-harness/main/docs/assets/proof/windows.png" alt="flaude-admin doctor on Windows Server 2025 build 26100: all checks passed" width="900">
+</p>
+
 ## What it is, without the marketing department
 
 Claude Code is a great front door. It is also a front door with one key. FLAUDE keeps the door and
